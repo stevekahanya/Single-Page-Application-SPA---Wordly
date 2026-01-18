@@ -1,0 +1,160 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Container */
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #4a90e2;
+}
+
+/* Search Box Styling */
+.search-box {
+    margin-bottom: 30px;
+}
+
+#search-form {
+    display: flex;
+    gap: 10px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: #4a90e2;
+}
+
+button {
+    padding: 15px 25px;
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #357abd;
+    transform: translateY(-2px); /* Hover animation */
+}
+
+/* Results Styling */
+.result-container {
+    margin-top: 20px;
+}
+
+.word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.word-header h2 {
+    font-size: 2.2rem;
+    text-transform: capitalize;
+}
+
+.phonetic {
+    color: #888;
+    font-style: italic;
+}
+
+.play-btn {
+    background: none;
+    border: 2px solid #4a90e2;
+    color: #4a90e2;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-btn:hover {
+    background: #4a90e2;
+    color: white;
+}
+
+.meaning-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.part-of-speech {
+    font-weight: bold;
+    color: #4a90e2;
+    margin-bottom: 5px;
+    display: inline-block;
+    background: #eef5fc;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.definition {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.example {
+    color: #666;
+    border-left: 3px solid #ddd;
+    padding-left: 10px;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.error-message {
+    color: #d9534f;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.placeholder-text {
+    text-align: center;
+    color: #aaa;
+    margin-top: 20px;
+}
