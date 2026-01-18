@@ -5,11 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wordly - Interactive Dictionary</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
     <div class="container">
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" aria-label="Toggle Dark Mode">
+                <div class="slider"></div>
+            </label>
+        </div>
+
         <header>
             <h1>Wordly 📖</h1>
             <p>Your instant interactive dictionary.</p>
@@ -23,6 +30,7 @@
                         id="search-input" 
                         placeholder="Search for a word..." 
                         aria-label="Search for a word"
+                        autocomplete="off"
                         required
                     >
                     <button type="submit" aria-label="Search">Search</button>
@@ -31,7 +39,7 @@
 
             <section id="result-container" class="result-container">
                 <div class="placeholder-text">
-                    Type a word above and press enter to learn something new!
+                    Type a word above to explore the universe of language.
                 </div>
             </section>
         </main>
