@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly - Interactive Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Wordly 📖</h1>
+            <p>Your instant interactive dictionary.</p>
+        </header>
+
+        <main>
+            <section class="search-box">
+                <form id="search-form">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search for a word..." 
+                        aria-label="Search for a word"
+                        required
+                    >
+                    <button type="submit" aria-label="Search">Search</button>
+                </form>
+            </section>
+
+            <section id="result-container" class="result-container">
+                <div class="placeholder-text">
+                    Type a word above and press enter to learn something new!
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
