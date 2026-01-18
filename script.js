@@ -40,25 +40,32 @@ async function fetchDefinition(word) {
 
 // Function to Display Data in DOM
 function displayResult(data) {
-    const word = data.word;
-    const phonetic = data.phonetic || (data.phonetics.find(p => p.text)?.text) || "";
+    // [FIX] Destructuring properties from the main 'data' object
+    const { word, meanings, phonetics, phonetic: basicPhonetic } = data;
+
+    // Logic to find the text pronunciation
+    const phoneticText = basicPhonetic || (phonetics.find(p => p.text)?.text) || "";
     
-    // Find first available audio
-    const audioObj = data.phonetics.find(p => p.audio && p.audio !== "");
+    // Logic to find audio
+    const audioObj = phonetics.find(p => p.audio && p.audio !== "");
     const audioSrc = audioObj ? audioObj.audio : null;
 
-    // Get the first meaning (usually the most common)
-    const meaning = data.meanings[0];
-    const partOfSpeech = meaning.partOfSpeech;
-    const definition = meaning.definitions[0].definition;
-    const example = meaning.definitions[0].example || "No example available.";
+    // Get the first meaning
+    const meaning = meanings[0];
+    
+    // [FIX] Destructuring properties from the 'meaning' object
+    const { partOfSpeech, definitions, synonyms } = meaning;
+    
+    // [FIX] Destructuring the definition and example from the first definition object
+    const { definition, example } = definitions[0];
+    const safeExample = example || "No example available.";
 
     // Build the HTML dynamically
     let html = `
         <div class="word-header">
             <div>
                 <h2>${word}</h2>
-                <span class="phonetic">${phonetic}</span>
+                <span class="phonetic">${phoneticText}</span>
             </div>
             ${audioSrc ? `<button onclick="playAudio('${audioSrc}')" class="play-btn" aria-label="Play pronunciation">🔊</button>` : ''}
         </div>
@@ -66,22 +73,21 @@ function displayResult(data) {
         <div class="meaning-section">
             <span class="part-of-speech">${partOfSpeech}</span>
             <p class="definition">${definition}</p>
-            <p class="example">"${example}"</p>
+            <p class="example">"${safeExample}"</p>
         </div>
     `;
 
     // Handle Synonyms if they exist
-    if (meaning.synonyms && meaning.synonyms.length > 0) {
+    if (synonyms && synonyms.length > 0) {
         html += `
             <div style="margin-top: 15px;">
-                <strong>Synonyms:</strong> ${meaning.synonyms.slice(0, 5).join(", ")}
+                <strong>Synonyms:</strong> ${synonyms.slice(0, 5).join(", ")}
             </div>
         `;
     }
 
     resultContainer.innerHTML = html;
 }
-
 // Function to Play Audio
 function playAudio(url) {
     const audio = new Audio(url);
