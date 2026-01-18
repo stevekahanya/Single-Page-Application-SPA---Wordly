@@ -8,6 +8,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
 
     <div class="container">
         <header>
@@ -41,8 +43,14 @@
             </section>
 
             <section id="result-container" class="result-container">
-                <div class="placeholder-text">
-                    Type a word above to explore the universe of language.
+                <div id="loader" class="loader" style="display: none;">
+                    <div></div><div></div><div></div>
+                </div>
+                
+                <div id="content-area">
+                    <div class="placeholder-text">
+                        Type a word above to explore the universe of language.
+                    </div>
                 </div>
             </section>
         </main>
