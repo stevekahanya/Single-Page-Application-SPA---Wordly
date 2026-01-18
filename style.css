@@ -50,14 +50,13 @@ body {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     transition: background-color var(--transition), box-shadow var(--transition);
-    position: relative;
+    position: relative; /* Essential for absolute positioning of toggle */
 }
 
 /* --- Header & Toggle --- */
 header {
     text-align: center;
     margin-bottom: 35px;
-    position: relative;
 }
 
 header h1 {
@@ -73,20 +72,19 @@ header p {
     margin-top: 5px;
 }
 
-/* Theme Toggle Switch */
+/* --- Theme Toggle Switch (Updated Positioning) --- */
 .theme-switch-wrapper {
     position: absolute;
-    top: -20px;
-    right: -20px;
-    display: flex;
-    align-items: center;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
 }
 
 .theme-switch {
     display: inline-block;
-    height: 24px;
+    height: 26px;
     position: relative;
-    width: 48px;
+    width: 50px;
 }
 
 .theme-switch input {
@@ -103,18 +101,24 @@ header p {
     top: 0;
     transition: .4s;
     border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    font-size: 14px;
 }
 
 .slider:before {
     background-color: white;
-    bottom: 4px;
+    bottom: 3px;
     content: "";
-    height: 16px;
+    height: 20px;
     left: 4px;
     position: absolute;
     transition: .4s;
-    width: 16px;
+    width: 20px;
     border-radius: 50%;
+    z-index: 2;
 }
 
 input:checked + .slider {
@@ -122,7 +126,15 @@ input:checked + .slider {
 }
 
 input:checked + .slider:before {
-    transform: translateX(24px);
+    transform: translateX(22px);
+}
+
+/* Sun/Moon Icons inside the slider */
+.sun-icon {
+    margin-left: 2px;
+}
+.moon-icon {
+    margin-right: 2px;
 }
 
 /* --- Search Box (Pill Shape) --- */
@@ -158,7 +170,7 @@ input:checked + .slider:before {
 button {
     padding: 12px 28px;
     background-color: var(--primary-color);
-    color: white; /* Always white text on button */
+    color: white;
     border: none;
     border-radius: 50px;
     font-weight: 600;
